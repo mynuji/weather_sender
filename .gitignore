@@ -1,0 +1,12 @@
+# Arduino build files
+*.o
+*.d
+*.eep
+*.elf
+*.hex
+*.map
+*.ino.bin
+/build/
+
+# Sensitive information
+secrets.h

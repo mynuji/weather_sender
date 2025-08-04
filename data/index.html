@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather Station Setup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 40px; }
+    div { background: #fff; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+    h1 { color: #333; }
+    label { display: block; margin-top: 10px; color: #666; }
+    input[type='text'], input[type='password'] { width: 100%; padding: 8px; margin-top: 5px; border-radius: 3px; border: 1px solid #ddd; box-sizing: border-box; }
+    input[type='submit'] { width: 100%; background-color: #007bff; color: white; padding: 10px; margin-top: 20px; border: none; border-radius: 3px; cursor: pointer; }
+    input[type='submit']:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Weather Station Setup</h1>
+    <form action="/save" method="POST">
+      <label for="ssid">WiFi SSID:</label>
+      <input type="text" id="ssid" name="ssid">
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password">
+      <label for="regionCode">Region Code (e.g., 11A00101 for Seoul):</label>
+      <input type="text" id="regionCode" name="regionCode">
+      <label for="apiKey">KMA API Key:</label>
+      <input type="text" id="apiKey" name="apiKey">
+      <input type="submit" value="Save and Reboot">
+    </form>
+  </div>
+  <script>
+    window.onload = function() {
+      fetch('/config')
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('ssid').value = data.ssid;
+          document.getElementById('password').value = data.password;
+          document.getElementById('regionCode').value = data.regionCode;
+          document.getElementById('apiKey').value = data.apiKey;
+        });
+    };
+  </script>
+</body>
+</html>
